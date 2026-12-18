@@ -133,7 +133,9 @@ export function creaScena(canvas, opzioni = {}) {
   cassa.castShadow = true; cassa.receiveShadow = true;
 
   const matPannello = new THREE.MeshStandardMaterial({ color: 0xdddddd, roughness: 0.8, emissive: 0xffffff, emissiveIntensity: 0 });
-  const pannello = new THREE.Mesh(new THREE.BoxGeometry(REF - 2.6, REF - 2.6, 0.5), matPannello);
+  const gPan = new THREE.ExtrudeGeometry(rettArrotondato(REF - 2.6, REF - 2.6, 3.5), { depth: 0.5, bevelEnabled: false, curveSegments: 28 });
+  gPan.translate(0, 0, -0.25);
+  const pannello = new THREE.Mesh(gPan, matPannello);
 
   const matOpalina = new THREE.MeshStandardMaterial({ color: 0xf2efe9, roughness: 0.55, emissive: 0xff6a1a, emissiveIntensity: 0, transparent: true });
   const gOp = new THREE.ExtrudeGeometry(rettArrotondato(REF - 1.6, REF - 1.6, 3.9), { depth: 0.4, bevelEnabled: false, curveSegments: 28 });
