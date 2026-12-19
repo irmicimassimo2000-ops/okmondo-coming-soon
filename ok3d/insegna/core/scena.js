@@ -34,12 +34,12 @@ function trattiStampa() {
 }
 
 /** Texture della faccia: campo scuro opaco con le «finestre» tagliate (cornice luminosa + logo). */
-function disegnaFaccia(mask, luce, ring = true) {
+function disegnaFaccia(mask, luce, ring = true, fondo = "#101010") {
   const S = 1024;
   const c = document.createElement("canvas");
   c.width = c.height = S;
   const g = c.getContext("2d");
-  g.fillStyle = "#101010";
+  g.fillStyle = fondo;
   // angoli tondi come la cassa (raggio 4,8 cm sul lato 30): lo spigolo non deve uscire
   g.beginPath(); g.roundRect(0, 0, S, S, S * 0.14); g.fill();
   g.globalCompositeOperation = "destination-out";
@@ -62,12 +62,12 @@ function disegnaFaccia(mask, luce, ring = true) {
       const m2 = S * 0.11;
       g.beginPath(); g.roundRect(m2, m2, S - 2 * m2, S - 2 * m2, S * 0.1); g.fill();
       g.globalCompositeOperation = "source-over";
-      g.fillStyle = "#101010";
+      g.fillStyle = fondo;
       const tmp = document.createElement("canvas");
       tmp.width = Math.ceil(w); tmp.height = Math.ceil(h);
       const tg = tmp.getContext("2d");
       tg.drawImage(mask, 0, 0, w, h);
-      tg.globalCompositeOperation = "source-in"; tg.fillStyle = "#101010"; tg.fillRect(0, 0, w, h);
+      tg.globalCompositeOperation = "source-in"; tg.fillStyle = fondo; tg.fillRect(0, 0, w, h);
       g.drawImage(tmp, (S - w) / 2, (S - h) / 2);
     }
   }
@@ -187,7 +187,7 @@ export function creaScena(canvas, opzioni = {}) {
 
   // -------- stato
   const st = {
-    lato: REF, facce: 2, hex: "#ff6a1a", luce: "logo", acceso: 1, accesoT: 1, esploso: 0, esplosoT: 0,
+    lato: REF, facce: 2, hex: "#ff6a1a", faccia: "#1c1c1b", luce: "logo", acceso: 1, accesoT: 1, esploso: 0, esplosoT: 0,
     scala: 1, scalaT: 1, evidenzia: null, opacita: { facce: 1, opaline: 1, pannello: 1, cassa: 1, staffa: 1 },
     auto: true, tween: null, giorno: 0, giornoT: 0,
   };
@@ -210,7 +210,7 @@ export function creaScena(canvas, opzioni = {}) {
   function applicaTexture() {
     const colore = new THREE.Color(st.hex);
     if (matFaccia.map) matFaccia.map.dispose();
-    matFaccia.map = disegnaFaccia(rif._logo, st.luce);
+    matFaccia.map = disegnaFaccia(rif._logo, st.luce, true, st.faccia);
     matFaccia.needsUpdate = true;
     matOpalina.emissive.copy(colore);
     matOpalina.color.copy(colore).multiplyScalar(0.28).lerp(new THREE.Color(0xffffff), 0.06);
@@ -327,12 +327,14 @@ export function creaScena(canvas, opzioni = {}) {
 
   // -------- API
   return {
-    imposta({ lato, facce, colore, luce }) {
+    imposta({ lato, facce, colore, luce, cassa, faccia }) {
+      if (cassa) { nero.color.set(cassa); neroSuperficie.color.set(cassa); }
       if (lato != null) { st.lato = lato; st.scala = lato / REF; }
       if (facce != null) st.facce = facce;
       let rifai = false;
       if (colore && colore !== st.hex) { st.hex = colore; rifai = true; }
       if (luce && luce !== st.luce) { st.luce = luce; rifai = true; }
+      if (faccia && faccia !== st.faccia) { st.faccia = faccia; rifai = true; }
       if (rifai) applicaTexture();
     },
     logo(mask) { rif._logo = mask; applicaTexture(); },

@@ -1,10 +1,10 @@
 // Cuore condiviso dalle viste A e B: stato, preventivo, scena 3D, logo, link. Le viste scelgono solo l'interfaccia.
-import { calcola, stimaProvvisoria } from "./engine.js";
-import { creaScena } from "./scena.js";
-import { leggiLogo, logoDiProva, ErroreLogo } from "./logo.js";
-import { COLORI, PREDEFINITO, leggi, scrivi, messaggio, linkWhatsapp } from "./stato.js";
+import { calcola, stimaProvvisoria } from "./engine.js?v=20261219";
+import { creaScena } from "./scena.js?v=20261219";
+import { leggiLogo, logoDiProva, ErroreLogo } from "./logo.js?v=20261219";
+import { COLORI, MATERIALI, PREDEFINITO, leggi, scrivi, messaggio, linkWhatsapp } from "./stato.js?v=20261219";
 
-export { COLORI, ErroreLogo };
+export { COLORI, MATERIALI, ErroreLogo };
 export const eur = (n) => new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(n);
 
 async function json(url) {
@@ -16,8 +16,8 @@ async function json(url) {
 }
 
 export async function avvia(canvas) {
-  const P = await json("dati/prezzi.json");
-  let S = await json("dati/stima-bandiera.json");
+  const P = await json("dati/prezzi.json?v=20261219");
+  let S = await json("dati/stima-bandiera.json?v=20261219");
   if (!S || !S.pezzi) S = stimaProvvisoria();
   const limiti = { min: P.misure_cm.min, max: P.misure_cm.max };
 
@@ -40,9 +40,10 @@ export async function avvia(canvas) {
     st.appendChild(msg);
   }
   const colore = () => COLORI.find((c) => c.id === cfg.colore).hex;
+  const hexMat = (id) => MATERIALI.find((m) => m.id === id).hex;
   const sync = () => {
     calc = calcola(cfg, P, S);
-    scena.imposta({ lato: cfg.lato, facce: cfg.facce, colore: colore(), luce: cfg.luce });
+    scena.imposta({ lato: cfg.lato, facce: cfg.facce, colore: colore(), luce: cfg.luce, cassa: hexMat(cfg.cassa), faccia: hexMat(cfg.faccia) });
     scrivi(cfg);
     canvas.parentElement.style.setProperty("--luce", colore());
     document.documentElement.style.setProperty("--luce", colore());
@@ -74,7 +75,7 @@ export async function avvia(canvas) {
       return l;
     },
     togliLogo() { logo = null; api.logoProva(); },
-    link() { return location.origin + location.pathname + "?" + new URLSearchParams({ l: cfg.lato, c: cfg.colore, ...(cfg.luce !== "logo" ? { g: cfg.luce } : {}), ...(cfg.n > 1 ? { n: cfg.n } : {}) }); },
+    link() { return location.origin + location.pathname + "?" + new URLSearchParams({ l: cfg.lato, c: cfg.colore, ...(cfg.luce !== "logo" ? { g: cfg.luce } : {}), ...(cfg.cassa !== "nero" ? { b: cfg.cassa } : {}), ...(cfg.faccia !== "nero" ? { s: cfg.faccia } : {}), ...(cfg.n > 1 ? { n: cfg.n } : {}) }); },
     note: "",
     testoWhatsapp() { return messaggio(cfg, calc, api.link(), !!logo, api.note); },
     urlWhatsapp() { return linkWhatsapp(api.testoWhatsapp()); },
@@ -88,7 +89,7 @@ export async function avvia(canvas) {
   const tema = () => (document.documentElement.dataset.tema = document.documentElement.dataset.temaFisso || (mq.matches ? "scuro" : "chiaro"));
   tema(); mq.addEventListener("change", tema);
 
-  scena.imposta({ lato: cfg.lato, facce: cfg.facce, colore: colore(), luce: cfg.luce });
+  scena.imposta({ lato: cfg.lato, facce: cfg.facce, colore: colore(), luce: cfg.luce, cassa: hexMat(cfg.cassa), faccia: hexMat(cfg.faccia) });
   try { const l = await logoDiProva("assets/ok3d_marchio-disco_nero.svg"); scena.logo(l.mask); } catch { scena.logo(null); }
   sync();
   return api;

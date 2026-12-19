@@ -8,9 +8,9 @@
 <meta name="description" content="Carica il logo, scegli misura e luce: il prezzo si aggiorna mentre scegli. Senza registrazione.">
 <link rel="canonical" href="https://okmondo.com/ok3d/insegna/">
 <meta property="og:title" content="Configura la tua insegna a bandiera · OK.3D">
-<meta property="og:description" content="Carica il logo, scegli misura e luce: vedi l’insegna in 3D e il prezzo mentre scegli.">
+<meta property="og:description" content="Carica il logo, scegli misura, luce e colori: vedi l’insegna in 3D e il prezzo mentre scegli.">
 <link rel="icon" href="core/ok-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="core/ok.css">
+<link rel="stylesheet" href="core/ok.css?v=20261219">
 <script>{ const d = new URLSearchParams(location.search).get("dir"); document.documentElement.dataset.dir = ["vetrina","carta","chiara"].includes(d) ? d : "carta"; }</script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <style>
@@ -32,7 +32,7 @@
   .indietro[hidden] { display: grid; visibility: hidden; }
   .dove { margin-left: auto; font-family: var(--mono); font-size: 12px; color: #c9c8c0; }
 
-  .passi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .passi { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .passi button { display: flex; flex-direction: column; gap: 6px; min-height: 32px; padding: 0; border: 0; background: none; text-align: left; font-family: var(--mono); font-size: 11px; color: #8a8982; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .passi button::before { content: ""; height: 3px; border-radius: 2px; background: rgba(255,255,255,.18); transition: background-color .2s var(--ease); }
   .passi button.fatto::before, .passi button[aria-current="step"]::before { background: #fff; }
@@ -225,6 +225,16 @@
   [data-dir="chiara"] .pill { background: var(--ok-rosso); color: #fff; }
   [data-dir="chiara"] .range::-webkit-slider-runnable-track { background: linear-gradient(to right, #141414 var(--p, 50%), rgba(0,0,0,.12) var(--p, 50%)); }
 
+
+  /* colori del materiale (19/12) */
+  .tinte { flex: 1 0 100%; display: grid; gap: 12px; padding: 2px 0; }
+  .tinta p { display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 8px; font-size: 13px; color: var(--tenue); }
+  .tinta p b { font-size: 15px; color: var(--testo); font-weight: 600; }
+  .campioni { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .campione { aspect-ratio: 1; min-height: 36px; max-width: 44px; justify-self: center; width: 100%; border-radius: 50%; border: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); cursor: pointer; transition: transform .15s var(--ease); }
+  .campione[aria-checked="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--testo); }
+  .campione:active { transform: scale(.94); }
+  .campione:focus-visible { outline: 2px solid var(--testo); outline-offset: 4px; }
   /* ===== FINITURE CARTA 18/12 ===== */
   [data-dir="carta"] .testa { gap: 6px; padding-top: 10px; }
   [data-dir="carta"] .marchio { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
@@ -302,7 +312,7 @@
 </section>
 
 <script type="module">
-import { avvia, COLORI, ErroreLogo, eur } from "./core/app.js";
+import { avvia, COLORI, MATERIALI, ErroreLogo, eur } from "./core/app.js?v=20261219";
 const $ = (s, r = document) => r.querySelector(s);
 const app = await avvia($("#tela"));
 const { scena } = app;
@@ -344,24 +354,29 @@ const diff = (patch) => {
   return d === 0 ? "stesso prezzo" : `${d > 0 ? "+" : "−"} ${eur(Math.abs(d))} €`;
 };
 const nomeColore = () => COLORI.find((x) => x.id === app.cfg.colore).nome;
+const nomeMat = (id) => MATERIALI.find((m) => m.id === id).nome;
+const rigaMat = (k, titolo) => `<div class="tinta"><p><span>${titolo}</span><b>${nomeMat(app.cfg[k])}</b></p><div class="campioni" role="radiogroup" aria-label="${titolo}">${MATERIALI.map((m) => `<button class="campione" role="radio" aria-checked="${app.cfg[k] === m.id}" data-${k}="${m.id}" aria-label="${m.nome}" style="--c:${m.hex}"></button>`).join("")}</div></div>`;
 const lati = [...new Set([min, 22, 25, 28, max].filter((l) => l >= min && l <= max))];
 const op = (sel, attr, vis, nome, prezzo) =>
   `<button class="op" role="radio" aria-checked="${sel}" ${attr}><span class="vis">${vis}</span><b>${nome}</b>${prezzo === null ? "" : `<small>${sel && attr.includes("data-lato") ? "la tua scelta" : prezzo}</small>`}</button>`;
 
 const PASSI = [
-  { k: "logo", t: "Logo", cta: "Scegli la misura", q: "Che logo mettiamo?", v: () => (app.logo ? "Il tuo" : "Di esempio"), vista: "fronte",
+  { k: "logo", t: "Logo", cta: "Scegli la misura", q: "Che logo mettiamo?", v: () => (app.logo ? "Il tuo" : "Esempio"), vista: "fronte",
     scelte: () => op(!!app.logo, 'data-a="carica"', app.logo ? `<canvas id="mini" width="92" height="92"></canvas>` : `<span class="piu">+</span>`, app.logo ? "Il tuo logo" : "Carica il tuo", app.logo ? "" : "SVG, PNG, JPG")
       + op(!app.logo, 'data-a="prova"', `<img src="assets/ok3d_marchio-disco_rosso.svg" alt="">`, "Logo di esempio", "per provare"),
     desc: () => erroreLogo ? `<span class="avviso" role="alert">${erroreLogo}</span>` : `Il file resta sul tuo telefono. Hai solo una foto o un PDF? <a href="${app.urlWhatsapp()}" target="_blank" rel="noopener">Mandacelo su WhatsApp</a>: lo ridisegniamo noi.` },
   { k: "misura", t: "Misura", cta: "Scegli la luce", q: "Quanto la vuoi grande?", v: () => `${app.cfg.lato} cm`, vista: "tre-quarti",
     scelte: () => lati.map((l) => op(app.cfg.lato === l, `data-lato="${l}"`, `<span class="q" style="--s:${22 + ((l - min) / (max - min)) * 30}px"></span>`, `${l} × ${l} cm`, diff({ lato: l }))).join(""),
     desc: () => "Due facce illuminate, si legge da entrambi i lati della strada. Il braccio per il muro è compreso." },
-  { k: "luce", t: "Luce", cta: "Vedi il riepilogo", q: "Di che colore si accende?", v: () => nomeColore(), vista: "fronte",
+  { k: "luce", t: "Luce", cta: "Scegli i colori", q: "Di che colore si accende?", v: () => nomeColore(), vista: "fronte",
     scelte: () => COLORI.map((c) => op(app.cfg.colore === c.id, `data-col="${c.id}"`, `<span class="dot" style="--c:${c.hex}"></span>`, c.nome, null)).join(""),
     extra: () => `<div class="toggle" role="group" aria-label="Cosa si illumina"><button data-luce="logo" aria-pressed="${app.cfg.luce === "logo"}">Logo acceso</button><button data-luce="sfondo" aria-pressed="${app.cfg.luce === "sfondo"}">Sfondo acceso</button></div>`,
     desc: () => "Tutti i colori costano uguale. Puoi illuminare il logo o lo sfondo intorno." },
+  { k: "colori", t: "Colori", cta: "Vedi il riepilogo", q: "Di che colore la stampiamo?", v: () => app.cfg.cassa === app.cfg.faccia ? nomeMat(app.cfg.cassa) : `${nomeMat(app.cfg.cassa)}, ${nomeMat(app.cfg.faccia).toLowerCase()}`, vista: "tre-quarti",
+    scelte: () => `<div class="tinte">${rigaMat("cassa", "Cassa e bordi")}${rigaMat("faccia", app.cfg.luce === "logo" ? "Sfondo della faccia" : "Logo sulla faccia")}</div>`,
+    desc: () => "Stesso prezzo per tutti i colori. Sulla faccia i colori chiari lasciano passare un po’ di luce: lo vediamo insieme nella bozza." },
   { k: "riepilogo", t: "Riepilogo", cta: "Invia su WhatsApp", q: "Ecco la tua insegna", v: () => `${app.cfg.n} ${app.cfg.n === 1 ? "pezzo" : "pezzi"}`, vista: "tre-quarti", lista: true,
-    scelte: () => [["Logo", app.logo ? "Il tuo" : "Ce lo mandi su WhatsApp", 0], ["Misura", `${app.cfg.lato} × ${app.cfg.lato} cm, due facce`, 1], ["Luce", `${nomeColore()}, ${app.cfg.luce === "logo" ? "logo acceso" : "sfondo acceso"}`, 2]]
+    scelte: () => [["Logo", app.logo ? "Il tuo" : "Ce lo mandi su WhatsApp", 0], ["Misura", `${app.cfg.lato} × ${app.cfg.lato} cm, due facce`, 1], ["Luce", `${nomeColore()}, ${app.cfg.luce === "logo" ? "logo acceso" : "sfondo acceso"}`, 2], ["Colori", `Cassa ${nomeMat(app.cfg.cassa).toLowerCase()}, faccia ${nomeMat(app.cfg.faccia).toLowerCase()}`, 3]]
       .map(([k, v, i]) => `<button class="voce" data-vai="${i}"><span>${k}</span><b>${v}</b><i>cambia</i></button>`).join(""),
     extra: () => `<div class="qta"><button id="meno" aria-label="Un pezzo in meno">−</button><output id="n"></output><button id="piu" aria-label="Un pezzo in più">+</button></div><span class="azioni-t"><button class="lnk" id="copia">Condividi</button><button class="lnk solo-pc" id="stampa">Stampa</button></span><label class="note"><span>Note (facoltative)</span><textarea id="note" rows="1" maxlength="400" placeholder="Es. dove va montata, entro quando ti serve"></textarea></label>`,
     desc: () => "Non paghi niente ora. Ti mandiamo la bozza grafica e stampiamo solo quando la approvi." },
@@ -422,6 +437,8 @@ function collega() {
     if (d.vai) return vai(+d.vai);
     if (d.lato) app.set({ lato: +d.lato });
     if (d.col) app.set({ colore: d.col });
+    if (d.cassa) app.set({ cassa: d.cassa });
+    if (d.faccia) app.set({ faccia: d.faccia });
     render();
   };
   const mini = $("#mini");
@@ -459,7 +476,7 @@ function aggiornaMisure() {
 function stampa() {
   const { cfg, calc } = app;
   $("#rImg").src = scena.snapshot();
-  $("#rDati").innerHTML = [["Insegna", "A bandiera"], ["Misura", `${cfg.lato} × ${cfg.lato} cm`], ["Facce", "Due"], ["Luce", `${nomeColore()}, ${cfg.luce === "logo" ? "il logo" : "lo sfondo"}`], ["Logo", app.logo ? "Il tuo" : "Da mandarci"], ["Pezzi", cfg.n], ...(app.note.trim() ? [["Note", app.note.trim().replace(/[<>&]/g, "")]] : []), ["Prezzo", `${eur(calc.totale)} €`], ["Configurazione", app.link()]].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  $("#rDati").innerHTML = [["Insegna", "A bandiera"], ["Misura", `${cfg.lato} × ${cfg.lato} cm`], ["Facce", "Due"], ["Luce", `${nomeColore()}, ${cfg.luce === "logo" ? "il logo" : "lo sfondo"}`], ["Colori", `Cassa ${nomeMat(cfg.cassa).toLowerCase()}, faccia ${nomeMat(cfg.faccia).toLowerCase()}`], ["Logo", app.logo ? "Il tuo" : "Da mandarci"], ["Pezzi", cfg.n], ...(app.note.trim() ? [["Note", app.note.trim().replace(/[<>&]/g, "")]] : []), ["Prezzo", `${eur(calc.totale)} €`], ["Configurazione", app.link()]].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
   requestAnimationFrame(() => window.print());
 }
 
