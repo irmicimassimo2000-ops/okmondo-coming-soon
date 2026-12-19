@@ -40,7 +40,8 @@ function disegnaFaccia(mask, luce, ring = true) {
   c.width = c.height = S;
   const g = c.getContext("2d");
   g.fillStyle = "#101010";
-  g.fillRect(0, 0, S, S);
+  // angoli tondi come la cassa (raggio 4,8 cm sul lato 30): lo spigolo non deve uscire
+  g.beginPath(); g.roundRect(0, 0, S, S, S * 0.14); g.fill();
   g.globalCompositeOperation = "destination-out";
   // cornice luminosa sottile, a distanza dal bordo
   if (ring) {
