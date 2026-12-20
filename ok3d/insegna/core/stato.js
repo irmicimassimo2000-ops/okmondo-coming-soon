@@ -1,15 +1,25 @@
 // La configurazione vive nell'URL: link leggibile, condivisibile, riapribile. Il logo NON è nel link (resta sul dispositivo).
 
 export const COLORI = [
-  { id: "arancio", nome: "Arancio", hex: "#ff6a1a" },
-  { id: "ambra", nome: "Ambra", hex: "#ffb020" },
-  { id: "rosso", nome: "Rosso", hex: "#ff2a2a" },
-  { id: "caldo", nome: "Bianco caldo", hex: "#ffe0b0" },
-  { id: "freddo", nome: "Bianco freddo", hex: "#e4efff" },
-  { id: "verde", nome: "Verde", hex: "#28e07a" },
-  { id: "azzurro", nome: "Azzurro", hex: "#29b6ff" },
-  { id: "viola", nome: "Viola", hex: "#a259ff" },
+  // Catalogo easyledstore «Flex Neon Split 6 mm» 12 V: nomi del fornitore in `fornitore` (combaciano con l'ordine).
+  { id: "caldo", nome: "Bianco caldo", fornitore: "Warm White 3000 K", hex: "#ffcf85" },
+  { id: "naturale", nome: "Bianco naturale", fornitore: "Natural White 4000 K", hex: "#ffe3b0" },
+  { id: "freddo", nome: "Bianco freddo", fornitore: "Cold White 6500 K", hex: "#c4e0ff" },
+  { id: "ghiaccio", nome: "Bianco ghiaccio", fornitore: "Cool White 10000 K", hex: "#a9c8ff" },
+  { id: "rosso", nome: "Rosso", fornitore: "Red", hex: "#ff1a1a" },
+  { id: "rosa", nome: "Rosso rosa", fornitore: "Rose Red", hex: "#ff154d" },
+  { id: "arancio", nome: "Arancio", fornitore: "Orange", hex: "#ff6a1a" },
+  { id: "oro", nome: "Giallo oro", fornitore: "Gold Yellow", hex: "#ffab00" },
+  { id: "limone", nome: "Giallo limone", fornitore: "Lemon Yellow", hex: "#d6ff00" },
+  { id: "verde", nome: "Verde", fornitore: "Green", hex: "#00e848" },
+  { id: "menta", nome: "Verde menta", fornitore: "Mars Green", hex: "#00d98a" },
+  { id: "azzurro", nome: "Azzurro ghiaccio", fornitore: "Ice Blue", hex: "#1fd0ff" },
+  { id: "blu", nome: "Blu", fornitore: "Blue", hex: "#1f4dff" },
+  { id: "viola", nome: "Viola", fornitore: "Purple", hex: "#8a1fff" },
+  { id: "fucsia", nome: "Fucsia", fornitore: "Pink", hex: "#ff1fb5" },
+  { id: "rgb", nome: "RGB", fornitore: "RGB statica, con telecomando", hex: "#ff3b3b", rgb: true },
 ];
+const ALIAS = { ambra: "oro" }; // link vecchi
 
 // Colori del materiale stampato (PETG), uguali per cassa e faccia; il prezzo non cambia.
 // Lista da allineare al magazzino filamenti: si modifica solo qui.
@@ -31,7 +41,8 @@ export function leggi(search, limiti) {
   const q = new URLSearchParams(search);
   const lato = clamp(parseInt(q.get("l"), 10) || PREDEFINITO.lato, limiti.min, limiti.max);
   const facce = 2; // sempre bifacciale (Massimo, 18/12/2026)
-  const colore = COLORI.some((c) => c.id === q.get("c")) ? q.get("c") : PREDEFINITO.colore;
+  const cq = ALIAS[q.get("c")] || q.get("c");
+  const colore = COLORI.some((c) => c.id === cq) ? cq : PREDEFINITO.colore;
   const luce = q.get("g") === "sfondo" ? "sfondo" : "logo";
   const n = clamp(parseInt(q.get("n"), 10) || 1, 1, 20);
   const mat = (k, d) => (MATERIALI.some((m) => m.id === q.get(k)) ? q.get(k) : d);
@@ -54,7 +65,8 @@ export function scrivi(cfg) {
 export const WHATSAPP = "393773621181"; // numero di OK (STORE-OK3D-F2)
 
 export function messaggio(cfg, calc, link, haLogo, note = "") {
-  const colore = COLORI.find((c) => c.id === cfg.colore).nome.toLowerCase();
+  const lc = COLORI.find((c) => c.id === cfg.colore);
+  const colore = lc.rgb ? "RGB con telecomando" : `${lc.nome.toLowerCase()} (${lc.fornitore})`;
   const nomeMat = (id) => MATERIALI.find((m) => m.id === id).nome.toLowerCase();
   const righe = [
     "Ciao! Ho configurato un’insegna a bandiera su OK.3D:",

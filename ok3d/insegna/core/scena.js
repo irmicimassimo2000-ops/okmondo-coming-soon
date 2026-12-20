@@ -248,7 +248,8 @@ export function creaScena(canvas, opzioni = {}) {
   const colSfondoNotte = new THREE.Color(0x3b3935), colSfondoGiorno = new THREE.Color(0xdedcd2);
   const colMuroNotte = new THREE.Color(0x1f2220), colMuroGiorno = new THREE.Color(0xcfcdc2);
 
-  let lenti = 0, campioni = 0, leggero = false;
+  let lenti = 0, campioni = 0, leggero = false, rifaiColore = false;
+  const tinta = new THREE.Color();
   function tick() {
     raf = requestAnimationFrame(tick);
     if (!visibile) { clock.getDelta(); return; }
@@ -285,6 +286,13 @@ export function creaScena(canvas, opzioni = {}) {
 
     // luce
     const a = st.accesoT;
+    // RGB: il colore gira piano, come col telecomando in modalità sfumata
+    if (st.rgb) {
+      tinta.setHSL((clock.elapsedTime * 0.06) % 1, 1, 0.55);
+      matOpalina.emissive.copy(tinta);
+      matOpalina.color.copy(tinta).multiplyScalar(0.28).lerp(new THREE.Color(0xffffff), 0.06);
+      lumeF.color.copy(tinta); lumeR.color.copy(tinta);
+    }
     matOpalina.emissiveIntensity = a * 1.15;
     matPannello.emissiveIntensity = a * 1.4;
     lumeF.intensity = a * 220 * st.scalaT; lumeR.intensity = dueFacce ? a * 220 * st.scalaT : 0;
@@ -327,11 +335,12 @@ export function creaScena(canvas, opzioni = {}) {
 
   // -------- API
   return {
-    imposta({ lato, facce, colore, luce, cassa, faccia }) {
+    imposta({ lato, facce, colore, luce, cassa, faccia, rgb }) {
+      if (rgb != null) { st.rgb = rgb; if (!rgb) rifaiColore = true; }
       if (cassa) { nero.color.set(cassa); neroSuperficie.color.set(cassa); }
       if (lato != null) { st.lato = lato; st.scala = lato / REF; }
       if (facce != null) st.facce = facce;
-      let rifai = false;
+      let rifai = rifaiColore; rifaiColore = false;
       if (colore && colore !== st.hex) { st.hex = colore; rifai = true; }
       if (luce && luce !== st.luce) { st.luce = luce; rifai = true; }
       if (faccia && faccia !== st.faccia) { st.faccia = faccia; rifai = true; }

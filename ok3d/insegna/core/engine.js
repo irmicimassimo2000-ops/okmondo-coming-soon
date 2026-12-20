@@ -50,15 +50,18 @@ export function calcola(cfg, P, S) {
   const energia = (ore * v("watt")) / 1000 * v("eur_kwh");
   const base = ore * v("tariffa_macchina_eur_h");
   // LED: stesso pannello con una o due facce (scala con l'area)
-  const led = v("led_pannello_eur_30cm") * Math.pow(cfg.lato / 30, 2);
+  const rgb = cfg.colore === "rgb";
+  // RGB statica: il LED costa quanto la bobina RGB rispetto alla mono; telecomando fuori dal ricarico
+  const led = v("led_pannello_eur_30cm") * Math.pow(cfg.lato / 30, 2) * (rgb ? v("led_rgb_fattore") : 1);
   const fuori = led + v("viteria_eur");
   const conMargine = (materiale + energia + fuori) * (1 + v("margine_pct") / 100);
-  const grezzo = base + conMargine;
+  const telecomando = rgb ? v("telecomando_rgb_eur") : 0;
+  const grezzo = base + conMargine + telecomando;
   const unita = eccesso(grezzo, v("arrotondamento"));
   const n = Math.max(1, cfg.n || 1);
   const daConfermare = Object.keys(P).filter((k) => P[k] && P[k].stato === "da confermare");
   return {
-    ore, grammi, materiale, energia, base, conMargine, led, fuori, grezzo,
+    ore, grammi, materiale, energia, base, conMargine, led, fuori, telecomando, grezzo,
     unita, totale: unita * n, n,
     provvisorio: !!S.provvisorio, daConfermare,
     // costo vivo (senza ore): serve a te, mai al cliente
