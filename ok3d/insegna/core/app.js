@@ -1,8 +1,8 @@
 // Cuore condiviso dalle viste A e B: stato, preventivo, scena 3D, logo, link. Le viste scelgono solo l'interfaccia.
-import { calcola, stimaProvvisoria } from "./engine.js?v=202612201436";
-import { creaScena } from "./scena.js?v=202612201436";
-import { leggiLogo, logoDiProva, ErroreLogo } from "./logo.js?v=202612201436";
-import { COLORI, MATERIALI, PREDEFINITO, leggi, scrivi, messaggio, linkWhatsapp } from "./stato.js?v=202612201436";
+import { calcola, stimaProvvisoria } from "./engine.js?v=202612202031";
+import { creaScena } from "./scena.js?v=202612202031";
+import { leggiLogo, logoDiProva, ErroreLogo } from "./logo.js?v=202612202031";
+import { COLORI, MATERIALI, PREDEFINITO, leggi, scrivi, messaggio, linkWhatsapp } from "./stato.js?v=202612202031";
 
 export { COLORI, MATERIALI, ErroreLogo };
 export const eur = (n) => new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(n);
@@ -16,8 +16,8 @@ async function json(url) {
 }
 
 export async function avvia(canvas) {
-  const P = await json("dati/prezzi.json?v=202612201436");
-  let S = await json("dati/stima-bandiera.json?v=202612201436");
+  const P = await json("dati/prezzi.json?v=202612202031");
+  let S = await json("dati/stima-bandiera.json?v=202612202031");
   if (!S || !S.pezzi) S = stimaProvvisoria();
   const limiti = { min: P.misure_cm.min, max: P.misure_cm.max };
 

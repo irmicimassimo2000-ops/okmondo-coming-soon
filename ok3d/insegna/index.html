@@ -10,7 +10,7 @@
 <meta property="og:title" content="Configura la tua insegna a bandiera · OK.3D">
 <meta property="og:description" content="Carica il logo, scegli misura, luce e colori: vedi l’insegna in 3D e il prezzo mentre scegli.">
 <link rel="icon" href="core/ok-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="core/ok.css?v=202612201436">
+<link rel="stylesheet" href="core/ok.css?v=202612202031">
 <script>{ const d = new URLSearchParams(location.search).get("dir"); document.documentElement.dataset.dir = ["vetrina","carta","chiara"].includes(d) ? d : "carta"; }</script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <style>
@@ -227,6 +227,8 @@
 
 
   .dot-rgb { background: conic-gradient(#ff2a2a, #ffd500, #2aff6a, #29b6ff, #a259ff, #ff2aa8, #ff2a2a); box-shadow: 0 0 16px rgba(255,120,200,.6), 0 0 0 1px rgba(0,0,0,.3) inset; }
+  /* 20/12 scena Studio: alone e vignetta li fa la scena 3D, niente velo CSS sopra */
+  .stage::before, .stage::after { display: none; }
   /* colori del materiale (19/12) */
   .tinte { flex: 1 0 100%; display: grid; gap: 12px; padding: 2px 0; }
   .tinta p { display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 8px; font-size: 13px; color: var(--tenue); }
@@ -313,7 +315,7 @@
 </section>
 
 <script type="module">
-import { avvia, COLORI, MATERIALI, ErroreLogo, eur } from "./core/app.js?v=202612201436";
+import { avvia, COLORI, MATERIALI, ErroreLogo, eur } from "./core/app.js?v=202612202031";
 const $ = (s, r = document) => r.querySelector(s);
 const app = await avvia($("#tela"));
 const { scena } = app;
