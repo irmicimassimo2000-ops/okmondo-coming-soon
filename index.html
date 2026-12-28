@@ -2,82 +2,92 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://okmondo.com/">
-<title>OK.mondo</title>
-<meta name="description" content="Tu chiedi. OK risponde. Scrivi cosa ti serve e ti portiamo al servizio giusto.">
+<title>OK · stiamo arrivando</title>
+<meta name="description" content="Tu chiedi. OK risponde. Non abbiamo ancora aperto: stiamo costruendo e arriviamo molto presto.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://okmondo.com/">
+<meta property="og:title" content="OK · stiamo arrivando">
+<meta property="og:description" content="Tu chiedi. OK risponde. Non abbiamo ancora aperto: arriviamo molto presto.">
+<meta property="og:image" content="https://okmondo.com/og-attesa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/OKMisura-Variabile.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Geist";src:url("assets/geist-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url("assets/geist-mono-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
-*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-:root{--w:#fff;--n:#0A0A0A;--r:#E20612;--g:#8A8A8A;--g2:#595959;--line:#E8E8E8;--pad:clamp(16px,4vw,48px);color-scheme:light}
-body{background:var(--w);color:var(--n);font:400 16px/1.5 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
-.bozza{background:var(--n);color:#fff;text-align:center;padding:6px var(--pad);font:500 14px "Geist Mono"}
-header{padding:20px var(--pad)}
-header img{height:36px;width:auto}
-main{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(48px,14vh,140px) var(--pad) 48px;max-width:1100px;width:100%;margin-inline:auto}
-h1{font-weight:800;letter-spacing:-.05em;line-height:.98;font-size:clamp(44px,8vw,112px)}
-h1 span{display:block;color:var(--g)}
-form{margin-top:clamp(28px,5vh,48px)}
-.bar{display:flex;align-items:center;gap:8px;border:1.5px solid var(--n);border-radius:999px;padding:8px 8px 8px 24px;background:var(--w);transition:box-shadow .2s}
-.bar:focus-within{box-shadow:0 0 0 3px rgba(10,10,10,.12)}
-.bar input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 clamp(17px,2vw,22px) "Geist";color:var(--n);height:52px}
+@font-face{font-family:Geist;src:url(assets/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"OK Misura";src:url(assets/OKMisura-Variabile.woff2) format("woff2");font-display:block}
+:root{--w:#FFFFFF;--n:#0A0A0A;--r:#E20612;--g:#8A8A8A;--g2:#6F6F6F;--pad:clamp(20px,4vw,56px);--e:cubic-bezier(.5,0,.2,1);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--w);color:var(--n);font:400 16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr)}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad)}
+header img{height:34px;width:auto;display:block}
+.stato{font:500 13px Geist;color:var(--g2)}
+main{padding:0 var(--pad) 8px;display:grid;grid-template-rows:1fr auto auto;gap:clamp(16px,3vh,32px);min-height:0;min-width:0;grid-template-columns:minmax(0,1fr);max-width:1440px;width:100%;margin:0 auto}
+/* la domanda: Geist extrabold, seconda riga grigia */
+.dom{align-self:end;font-weight:800;letter-spacing:-.05em;line-height:.94;font-size:clamp(48px,8.4vw,128px);overflow-wrap:anywhere;hyphens:auto}
+.dom.lunga{font-size:clamp(34px,5.2vw,76px)}
+.dom span{display:block;color:var(--g)}
+/* la risposta: una parola sola in OK Misura, rossa */
+.ris{display:flex;align-items:flex-end;gap:clamp(12px,3vw,40px);flex-wrap:wrap}
+.ris:empty{display:none}
+.ris b{font:400 clamp(64px,12vw,176px)/.82 "OK Misura";color:var(--r);font-variation-settings:"wdth" 100,"HGHT" 100}
+.ris p{font:500 clamp(17px,1.6vw,21px)/1.4 Geist;max-width:32ch}
+.ris p+p{color:var(--g2);margin-top:2px}
+.ris div{padding-bottom:.3em}
+.ris>*{opacity:0;transform:translateY(10px);animation:su .3s .5s var(--e) forwards}
+.ris div{animation-delay:.65s}
+@keyframes su{to{opacity:1;transform:none}}
+form{padding:8px 0 20px;max-width:880px;width:100%}
+.bar{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--n);padding:4px 0;transition:border-color .2s}
+.bar:focus-within{border-color:var(--r)}
+.bar input{flex:1;min-width:0;border:0;outline:0;background:none;font:600 clamp(20px,2.2vw,28px) Geist;letter-spacing:-.02em;color:var(--n);height:56px;border-radius:0;-webkit-appearance:none}
 .bar input::placeholder{color:var(--g)}
-.bar button{height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--r);color:#fff;font:600 16px "Geist";cursor:pointer;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.bar button:hover{transform:scale(1.03)}.bar button:active{transform:scale(.97)}
+.bar button{height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--r);color:#fff;font:600 16px Geist;cursor:pointer;transition:transform .3s var(--e),background-color .2s}
+.bar button:hover{background:#C70510}
+.bar button:active{transform:scale(.95)}
 :focus-visible{outline:2px solid var(--n);outline-offset:3px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chips button{height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--w);font:500 15px "Geist";color:var(--g2);cursor:pointer;transition:border-color .2s,color .2s}
-.chips button:hover{border-color:var(--n);color:var(--n)}
-#out{margin-top:28px;display:grid;gap:10px}
-.res{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:20px 24px;border-radius:20px;background:var(--n);color:#fff;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
-.res:hover{transform:translateY(-3px)}
-.res b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em}
-.res span{color:#cfcfcf}
-.res .go{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
-.res .go svg{width:22px;height:22px;background:#fff;color:var(--n);border-radius:50%;padding:4px}
-.res .st{font:500 14px "Geist Mono";color:#fff;border:1px solid #fff;border-radius:999px;padding:2px 10px;margin-left:10px;vertical-align:2px}
-.none{padding:20px 24px;border:1.5px solid var(--n);border-radius:20px}
-.none a{font-weight:600;text-decoration:underline}
-footer{padding:20px var(--pad) 28px;color:var(--g2);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
-@media(max-width:640px){.bar{padding-left:16px}.bar button{padding:0 16px}.res{grid-template-columns:1fr}}
+.prova{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.prova button{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #E2E2E2;background:var(--w);font:500 14px Geist;color:var(--g2);cursor:pointer;transition:border-color .2s,color .2s}
+.prova button:hover{border-color:var(--n);color:var(--n)}
+.nota{font:500 13px Geist;color:var(--g2);margin-top:14px}
+footer{padding:14px var(--pad) calc(20px + env(safe-area-inset-bottom));font:500 13px Geist;color:var(--g2);display:flex;justify-content:space-between;gap:16px}
+@media (max-width:600px){main{gap:22px}.dom{font-size:clamp(52px,15vw,72px)}.dom.lunga{font-size:clamp(34px,9.6vw,48px)}.bar button{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ris>*{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header><img src="assets/ok-mark-nero.svg" alt="OK.mondo"></header>
+<header><img src="assets/ok-omino-nero.svg" alt="OK" width="22" height="34"><span class="stato">Stiamo arrivando</span></header>
 <main>
- <h1>Tu chiedi.<span>OK risponde.</span></h1>
- <form id="f" role="search" autocomplete="off">
-  <label for="q" style="position:absolute;left:-9999px">Scrivi cosa ti serve</label>
-  <div class="bar"><input id="q" type="text" placeholder="Cosa ti serve? Es. un'insegna" enterkeyhint="go"><button type="submit">Vai</button></div>
-  <div class="chips" aria-label="Esempi"><button type="button">un'insegna per il mio locale</button><button type="button">una lampada stampata in 3D</button><button type="button">biglietti per il mio evento</button><button type="button">un sito e i social</button></div>
- </form>
- <div id="out" aria-live="polite"></div>
+<h1 class="dom" id="dom">Tu chiedi.<span>OK risponde.</span></h1>
+<div class="ris" id="ris" aria-live="polite"></div>
+<form id="f" autocomplete="off">
+<label class="bar"><input id="q" name="q" placeholder="Cosa ti serve?" maxlength="140" aria-label="Cosa ti serve?" enterkeyhint="send"><button type="submit">Chiedi</button></label>
+<div class="prova" id="prova"><button type="button">un'insegna</button><button type="button">un sito</button><button type="button">quando aprite?</button></div>
+<p class="nota">Non abbiamo ancora aperto. Le risposte, per ora, le abbiamo scritte noi.</p>
+</form>
 </main>
-<footer id="contatti"><span>OK.mondo</span><a href="https://wa.me/393773621181">WhatsApp +39 377 362 1181</a></footer>
+<footer><span>okmondo.com</span><span>In costruzione</span></footer>
+<script src="assets/risposte.js"></script>
 <script>
-const S=[
- {nome:"OK.3D Design Lab",desc:"Insegne luminose, lampade e oggetti: luce e profondità",href:"ok3d/",k:["3d","stampa","stampare","stampante","stampato","lampad","oggett","prototip","gadget","pezz","design","portachiav","targa","insegn","neon","led","luminos","scritta","vetrina","negozio","locale","ristorante","pizzeria","bar ","pub"]},
- {nome:"Biglietti per eventi",desc:"OK.TICKETS: registrazioni e biglietti per serate e festival",href:"https://oktickets.it",ext:1,k:["bigliett","ticket","prenotazion","tavol","registrazion","accredit","serata","festival","evento","eventi","discotec"]},
- {nome:"Eventi, format e service",desc:"Organizzazione, format e service per eventi",href:"eventi/",cost:1,k:["organizz","format","service","allestiment","audio","luci","concert","matrimon","festa"]},
- {nome:"Comunicazione e web",desc:"Brand, grafica, social, siti e campagne",href:"comunicazione-web/",cost:1,k:["sito","siti","web","social","instagram","grafica","logo","brand","video","pubblicit","seo","volantin","campagn","promozion","marketing","facebook","tiktok"]}
-];
-const norm=t=>(" "+t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ")+" ");
-const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-const q=document.getElementById("q"),out=document.getElementById("out");
-function match(t){const n=norm(t);return S.map(s=>({s,p:s.k.filter(k=>n.includes(k.length<4?" "+k:k)).length})).filter(x=>x.p>0).sort((a,b)=>b.p-a.p).map(x=>x.s)}
-function show(go){
- const t=q.value.trim();out.innerHTML="";if(!t)return [];
- const r=match(t);
- if(!r.length){out.innerHTML='<div class="none">Non ho capito bene. Scegli la porta più vicina: '+S.map(function(x){return '<a href="'+x.href+'">'+x.nome+'</a>'}).join(' · ')+'.</div>';return r}
- r.forEach(s=>{const a=document.createElement("a");a.className="res";a.href=s.href;if(s.ext){a.target="_blank";a.rel="noopener"}
-  a.innerHTML="<div><b>"+s.nome+(s.cost?'<em class="st" style="font-style:normal">in costruzione</em>':"")+"</b><span>"+s.desc+"</span></div><span class='go'>Vai "+arrow+"</span>";out.appendChild(a)});
- return r}
-document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();const r=show();if(r&&r.length&&r.length===1&&!r[0].cost)location.href=r[0].href});
-q.addEventListener("input",()=>show());
-document.querySelectorAll(".chips button").forEach(b=>b.addEventListener("click",()=>{q.value=b.textContent;show();q.focus()}));
+var f=document.getElementById("f"),q=document.getElementById("q"),dom=document.getElementById("dom"),ris=document.getElementById("ris");
+function chiedi(t){
+ var a=OKrisposta(t);t=(t||"").trim();
+ var d="Cosa ti serve?";
+ if(t){d=t.length>70?t.slice(0,68).trim()+"…":t;d=d.charAt(0).toUpperCase()+d.slice(1);
+  if(!/[?.!…]$/.test(d))d+=/^(ciao|grazie|salve|buongiorno|buonasera|hey|ehi|ok)\b/i.test(d)?".":"?";}
+ dom.textContent=d;dom.classList.toggle("lunga",d.length>22);
+ ris.innerHTML="";var b=document.createElement("b");b.textContent=a.p;ris.appendChild(b);
+ var w=document.createElement("div");a.t.forEach(function(s){var p=document.createElement("p");p.textContent=s;w.appendChild(p)});ris.appendChild(w);
+}
+f.addEventListener("submit",function(e){e.preventDefault();chiedi(q.value);q.value=""});
+document.getElementById("prova").addEventListener("click",function(e){if(e.target.tagName==="BUTTON")chiedi(e.target.textContent)});
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){var u=new URLSearchParams(location.search).get("q");if(u)chiedi(u)}
 </script>
 </body>
 </html>
